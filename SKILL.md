@@ -30,10 +30,11 @@ Ordre impératif :
 2. Identifier et remplacer tous les termes du glossaire (section 3 et `references/glossaire.md`) dans le texte source.
 3. Traduire le reste en français courant, voix active, phrases courtes. Appliquer la hiérarchie épicène (section 2.10) : neutre > combiné > point médian.
 4. Appliquer toutes les règles typographiques (section 2).
-5. Passer la checklist (section 4) point par point.
-6. Livrer le texte final prêt à copier-coller dans GlotPress.
-7. Signaler tout choix non évident (terme conservé, épicène retenu, etc.).
-8. Faire relire par l’agent `wp-fr-translation-reviewer` quand la destination l’exige (section 10), corriger les écarts bloquants, relancer une fois au maximum, puis joindre le rapport de relecture à la livraison.
+5. **Contrôle glossaire** (section 3.0) : vérifier que chaque terme traduit correspond **exactement** à l’entrée officielle (`references/glossaire.md` en priorité, puis l’export en ligne) — orthographe, casse, traits d’union, genre. Aucun synonyme « proche ».
+6. Passer la checklist (section 4) point par point.
+7. Livrer le texte final prêt à copier-coller dans GlotPress.
+8. Signaler tout choix non évident (terme conservé, épicène retenu, etc.).
+9. Faire relire par l’agent `wp-fr-translation-reviewer` quand la destination l’exige (section 10), corriger les écarts bloquants, relancer une fois au maximum, puis joindre le rapport de relecture à la livraison.
 
 ### 1.1 Destination du texte (à déterminer AVANT de traduire)
 
@@ -190,7 +191,7 @@ Hiérarchie **obligatoire** — toujours essayer le niveau supérieur avant de d
 
 1. **Formulation neutre** (prioritaire) — reformuler sans marque de genre.
 2. **Formulation combinée** — mentionner les deux formes en toutes lettres.
-3. **Point médian** (dernier recours) — UNIQUEMENT si contrainte d’espace (libellé de bouton, en-tête de colonne, cellule étroite).
+3. **Point médian** (dernier recours) — UNIQUEMENT si contrainte d’espace (libellé de bouton, entête de colonne, cellule étroite).
 
 | Anglais | Neutre (niveau 1) | Combiné (niveau 2) | Point médian (niveau 3) |
 |---------|-------------------|---------------------|--------------------------|
@@ -208,8 +209,26 @@ Règles du point médian :
 ## 3. GLOSSAIRE OFFICIEL WORDPRESS FR
 
 Source : https://translate.wordpress.org/locale/fr/default/glossary/
-Glossaire complet local : `references/glossaire.md` A utiliser en priorité.
+Glossaire complet local : `references/glossaire.md` — **source prioritaire et obligatoire**.
 ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de rejet.
+
+### 3.0 Priorité du glossaire (impératif)
+
+Hiérarchie en cas de doute ou de conflit :
+
+1. **`references/glossaire.md`** (export officiel local)
+2. Glossaire en ligne translate.wordpress.org
+3. Tables récapitulatives de la section 3 de ce skill
+4. Mémoire projet (`.claude/wp-fr-typo/memory/`)
+
+Les items 3 et 4 ne peuvent **jamais** contredire le glossaire officiel. Exemple : `header` → **entête** (nom masculin), pas « en-tête » ni autre variante.
+
+**Avant toute livraison**, contrôler systématiquement les termes :
+
+- Repérer dans le texte anglais (ou dans le msgid) les mots susceptibles d’être glossés (actions, écrans, composants UI, rôles, etc.).
+- Pour chaque occurrence traduite, confirmer la forme française **à la lettre** dans `references/glossaire.md` (recherche / grep).
+- Repasser les msgstr déjà fournis ou générés automatiquement : une MT ou une habitude personnelle n’excuse pas un écart au glossaire.
+- Si le terme anglais n’est pas au glossaire mais qu’un équivalent français canonique existe déjà dans GlotPress / la mémoire corrections, le signaler en `[DOUTE]` plutôt qu’inventer un synonyme.
 
 ### 3.1 Règles générales
 
@@ -269,7 +288,7 @@ ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de reje
 | `breadcrumb` | **fil d’ariane** | |
 | `changelog` | **journal des modifications** | |
 | `thumbnail` | **miniature** | |
-| `header` | **en-tête** | masculin |
+| `header` | **entête** | masculin ; pas « en-tête » |
 | `footer` | **pied de page** | |
 | `AI` | **IA** | Intelligence artificielle |
 | `mu-plugin` | **extension indispensable** | must-use |
@@ -424,7 +443,7 @@ Choisir le niveau le plus haut possible (neutre > combiné > point médian). Le 
 | Customize | personnaliser |
 | Customizer | Outil de personnalisation |
 | Theme options | options du thème |
-| Header | en-tête |
+| Header | entête |
 | Footer | pied de page |
 | Logo | logo |
 | Background | arrière-plan |
@@ -485,6 +504,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 - [ ] Pas de point dans les sigles
 
 ### Glossaire
+- [ ] Termes vérifiés un par un dans `references/glossaire.md` (forme exacte, pas de synonyme)
 - [ ] Pas de "plugin" -> "extension"
 - [ ] "post" générique -> "publication"
 - [ ] "settings" -> "réglages"
@@ -496,6 +516,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 - [ ] "tag" -> "étiquette"
 - [ ] "dashboard" -> "tableau de bord"
 - [ ] "media library" -> "médiathèque"
+- [ ] "header" -> "entête" (pas « en-tête »)
 - [ ] "Mr" -> "M."
 - [ ] "WordPress" avec W et P majuscules
 - [ ] Variables gettext (%s, etc.) non modifiées
@@ -537,7 +558,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 | Full site editing | édition de site |
 | The administrator has been notified. | La personne chargée de l’administration a été notifiée. |
 | Contributors and Authors | Les contributeurs et contributrices, et les auteurs et autrices |
-| User (en-tête de colonne) | Utilisateur·rice |
+| User (entête de colonne) | Utilisateur·rice |
 | Local / Staging | Local/Environnement de test |
 
 ---
