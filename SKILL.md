@@ -11,7 +11,7 @@ description: >
   Ce skill est aussi utile pour vérifier ou corriger une traduction française existante.
 ---
 
-> **Version du glossaire** : 02/11/2026 — Source : export officiel `translate.wordpress.org/locale/fr/default/glossary/` (609 termes).
+> **Version du glossaire** : 19/08/2026 — Source : export officiel `translate.wordpress.org/locale/fr/default/glossary/` (604 termes).
 
 # Skill : Traduction WordPress FR -- Typographie + Glossaire officiel
 
@@ -28,12 +28,23 @@ Ordre impératif :
 
 1. Commence par Pull le repo pour etre a jour.
 2. Identifier et remplacer tous les termes du glossaire (section 3 et `references/glossaire.md`) dans le texte source.
-3. Traduire le reste en français courant, voix active, phrases courtes. Appliquer la hiérarchie épicène (section 2.10) : neutre > combiné > point médian. Ne pas traduire le nom de l'extension.
-4. Toujours traduire en priorisant les entrées du glossaire. Ne jamais traduire les URLs.
-5. Appliquer toutes les règles typographiques (section 2).
+3. Traduire le reste en français courant, voix active, phrases courtes. Appliquer la hiérarchie épicène (section 2.10) : neutre > combiné > point médian.
+4. Appliquer toutes les règles typographiques (section 2).
+5. **Contrôle glossaire** (section 3.0) : vérifier que chaque terme traduit correspond **exactement** à l’entrée officielle (`references/glossaire.md` en priorité, puis l’export en ligne) — orthographe, casse, traits d’union, genre. Aucun synonyme « proche ».
 6. Passer la checklist (section 4) point par point.
 7. Livrer le texte final prêt à copier-coller dans GlotPress.
 8. Signaler tout choix non évident (terme conservé, épicène retenu, etc.).
+9. Faire relire par l’agent `wp-fr-translation-reviewer` quand la destination l’exige (section 10), corriger les écarts bloquants, relancer une fois au maximum, puis joindre le rapport de relecture à la livraison.
+
+### 1.1 Destination du texte (à déterminer AVANT de traduire)
+
+| Destination | Mode de relecture | Relecture par l’agent |
+|-------------|-------------------|-----------------------|
+| translate.wordpress.org (extension ou thème du dépôt officiel) | `polyglots` | **Obligatoire.** Tout écart au glossaire ou à la typographie sera rejeté par l’équipe Polyglots. |
+| Interface d’admin d’un dev client (écran de réglages, page d’options, bloc custom, notices, libellés de champs) | `admin-client` | **Obligatoire.** L’admin du site voit ces chaînes à côté de celles de WordPress, la cohérence des termes est impérative. |
+| Contenu front, marketing, e-mail, documentation client | aucun | Sur demande seulement. |
+
+Si la destination n’est pas évidente, demander à l’utilisateur avant de traduire.
 
 ---
 
@@ -180,7 +191,7 @@ Hiérarchie **obligatoire** — toujours essayer le niveau supérieur avant de d
 
 1. **Formulation neutre** (prioritaire) — reformuler sans marque de genre.
 2. **Formulation combinée** — mentionner les deux formes en toutes lettres.
-3. **Point médian** (dernier recours) — UNIQUEMENT si contrainte d’espace (libellé de bouton, en-tête de colonne, cellule étroite).
+3. **Point médian** (dernier recours) — UNIQUEMENT si contrainte d’espace (libellé de bouton, entête de colonne, cellule étroite).
 
 | Anglais | Neutre (niveau 1) | Combiné (niveau 2) | Point médian (niveau 3) |
 |---------|-------------------|---------------------|--------------------------|
@@ -198,9 +209,26 @@ Règles du point médian :
 ## 3. GLOSSAIRE OFFICIEL WORDPRESS FR
 
 Source : https://translate.wordpress.org/locale/fr/default/glossary/
-Source CSV: https://translate.wordpress.org/locale/fr/default/glossary/-export/
-Glossaire complet local : `references/glossaire.md` A utiliser en priorité.
+Glossaire complet local : `references/glossaire.md` — **source prioritaire et obligatoire**.
 ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de rejet.
+
+### 3.0 Priorité du glossaire (impératif)
+
+Hiérarchie en cas de doute ou de conflit :
+
+1. **`references/glossaire.md`** (export officiel local)
+2. Glossaire en ligne translate.wordpress.org
+3. Tables récapitulatives de la section 3 de ce skill
+4. Mémoire projet (`.claude/wp-fr-typo/memory/`)
+
+Les items 3 et 4 ne peuvent **jamais** contredire le glossaire officiel. Exemple : `header` → **entête** (nom masculin), pas « en-tête » ni autre variante.
+
+**Avant toute livraison**, contrôler systématiquement les termes :
+
+- Repérer dans le texte anglais (ou dans le msgid) les mots susceptibles d’être glossés (actions, écrans, composants UI, rôles, etc.).
+- Pour chaque occurrence traduite, confirmer la forme française **à la lettre** dans `references/glossaire.md` (recherche / grep).
+- Repasser les msgstr déjà fournis ou générés automatiquement : une MT ou une habitude personnelle n’excuse pas un écart au glossaire.
+- Si le terme anglais n’est pas au glossaire mais qu’un équivalent français canonique existe déjà dans GlotPress / la mémoire corrections, le signaler en `[DOUTE]` plutôt qu’inventer un synonyme.
 
 ### 3.1 Règles générales
 
@@ -208,8 +236,8 @@ ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de reje
 - Infinitif pour les boutons d’action : Save -> Enregistrer.
 - Impératif pour conseils/aides : Click here -> Cliquez ici.
 - WordPress : toujours W et P majuscules, sans exception.
-- Ne JAMAIS traduire : noms de thèmes, noms d’extensions, URL, chemins de fichiers.
-- Ne JAMAIS modifier : variables gettext (%s, %1$s, etc.) et balises HTML dans les chaînes.
+- Ne pas traduire : noms de thèmes, noms d’extensions, URL, chemins de fichiers.
+- Ne pas modifier : variables gettext (%s, %1$s, etc.) et balises HTML dans les chaînes.
 - URL est FÉMININ : une URL (pas un URL).
 
 ---
@@ -237,7 +265,7 @@ ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de reje
 | `query loop` | **boucle de requête** | |
 | `customize` | **personnaliser** | customiser |
 | `Customizer` | **Outil de personnalisation** | |
-| `sidebar` | **colonne latérale** | barre latérale |
+| `sidebar` | **barre latérale** | colonne latérale |
 | `tag` (taxonomie) | **étiquette** | tag |
 | `tag` (HTML) | **balise** | |
 | `slug` | **slug** | identifiant normalisé (nicename) |
@@ -260,7 +288,7 @@ ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de reje
 | `breadcrumb` | **fil d’ariane** | |
 | `changelog` | **journal des modifications** | |
 | `thumbnail` | **miniature** | |
-| `header` | **en-tête** | masculin |
+| `header` | **entête** | masculin ; pas « en-tête » |
 | `footer` | **pied de page** | |
 | `AI` | **IA** | Intelligence artificielle |
 | `mu-plugin` | **extension indispensable** | must-use |
@@ -283,7 +311,7 @@ ATTENTION : Ces termes sont OBLIGATOIRES. Toute déviation est un motif de reje
 | Panel | panneau |
 | Settings | réglages |
 | General Settings | réglages généraux |
-| Sidebar | colonne latérale |
+| Sidebar | barre latérale |
 | Widget area | zone de widgets |
 | Block | bloc |
 | Block editor | éditeur de blocs |
@@ -415,7 +443,7 @@ Choisir le niveau le plus haut possible (neutre > combiné > point médian). Le 
 | Customize | personnaliser |
 | Customizer | Outil de personnalisation |
 | Theme options | options du thème |
-| Header | en-tête |
+| Header | entête |
 | Footer | pied de page |
 | Logo | logo |
 | Background | arrière-plan |
@@ -476,6 +504,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 - [ ] Pas de point dans les sigles
 
 ### Glossaire
+- [ ] Termes vérifiés un par un dans `references/glossaire.md` (forme exacte, pas de synonyme)
 - [ ] Pas de "plugin" -> "extension"
 - [ ] "post" générique -> "publication"
 - [ ] "settings" -> "réglages"
@@ -487,6 +516,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 - [ ] "tag" -> "étiquette"
 - [ ] "dashboard" -> "tableau de bord"
 - [ ] "media library" -> "médiathèque"
+- [ ] "header" -> "entête" (pas « en-tête »)
 - [ ] "Mr" -> "M."
 - [ ] "WordPress" avec W et P majuscules
 - [ ] Variables gettext (%s, etc.) non modifiées
@@ -528,7 +558,7 @@ Balises HTML dans une chaîne (<strong>, <a href="...">) : NE JAMAIS modifier.
 | Full site editing | édition de site |
 | The administrator has been notified. | La personne chargée de l’administration a été notifiée. |
 | Contributors and Authors | Les contributeurs et contributrices, et les auteurs et autrices |
-| User (en-tête de colonne) | Utilisateur·rice |
+| User (entête de colonne) | Utilisateur·rice |
 | Local / Staging | Local/Environnement de test |
 
 ---
@@ -681,10 +711,39 @@ Termes spécifiques à ce projet, prioritaires sur les valeurs par défaut.
 |---------|-----------------|-----------------|
 ```
 
-**Traduction du readme"":
-On ne traduit jamais les chaines trouvées dans le Changelog
-commentaire dans le `.po`:
+---
+
+## 10. RELECTURE INDÉPENDANTE (agent `wp-fr-translation-reviewer`)
+
+La checklist de la section 4 est appliquée par le traducteur, donc jamais réellement contrôlée : la session qui vient de traduire valide ce qu’elle a produit. La relecture est confiée à un sous-agent au contexte vierge, qui ne voit que le source, la traduction, le glossaire et le contexte.
+
+### 10.1 Quand
+
+Selon la destination déterminée en 1.1 : obligatoire en mode `polyglots` et en mode `admin-client`, sur demande sinon. Aussi déclenchable seul sur une traduction existante quand l’utilisateur demande de « relire », « vérifier » ou « valider » une traduction.
+
+### 10.2 Comment invoquer
+
+Dispatcher l’agent `wp-fr-translation-reviewer` avec un prompt contenant :
+
+1. le mode : `polyglots` ou `admin-client` ;
+2. le source anglais et la traduction française (inline, deux fichiers alignés ligne à ligne, ou un `.po`) ;
+3. le contexte : nom de l’extension ou du thème, type de chaînes (UI, readme, notice), contraintes de longueur, nom du projet client si un glossaire projet existe (section 9).
+
+L’agent lance d’abord le contrôle mécanique `scripts/check_fr.py`, puis relit le sens. Il ne corrige rien, il renvoie un verdict `CONFORME` ou `NON CONFORME` et un tableau des écarts avec la règle ou l’entrée de glossaire citée.
+
+### 10.3 Après le verdict
+
+- `NON CONFORME` : corriger chaque écart bloquant, redispatcher l’agent une seule fois. Si des bloquants subsistent, livrer quand même en listant ce qui reste et pourquoi (désaccord de contexte, terme à arbitrer avec l’utilisateur).
+- `CONFORME` : livrer avec les choix non évidents validés par l’agent.
+- Dans les deux cas, joindre le rapport de relecture à la livraison. Ne jamais livrer une traduction `polyglots` sans rapport.
+
+### 10.4 Contrôle mécanique seul
+
+Utilisable directement, sans agent, pour un premier passage rapide :
+
+```bash
+PYTHONIOENCODING=utf-8 python ~/.claude/skills/wp-fr-typo/scripts/check_fr.py --source en.txt --target fr.txt --mode polyglots
+PYTHONIOENCODING=utf-8 python ~/.claude/skills/wp-fr-typo/scripts/check_fr.py --po fichier.po --mode admin-client --project-glossary .claude/wp-fr-typo/memory/glossaire-<projet>.md
 ```
-#. Found in changelog paragraph.
-#, gp-priority: low
-```
+
+Couvre apostrophes, points de suspension, espaces insécables, guillemets, termes interdits, tutoiement, variables gettext, balises HTML et présence des termes du glossaire. Ne couvre pas le sens : un contresens ne sera vu que par l’agent.

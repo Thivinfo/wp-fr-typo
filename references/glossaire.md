@@ -1,7 +1,7 @@
 # Glossaire officiel WordPress fr_FR
 
 > Source : export officiel de https://translate.wordpress.org/locale/fr/default/glossary/
-> **609 termes** — Dernière mise à jour : **02/11/2026**.
+> **604 termes** — Dernière mise à jour : **19/08/2026**.
 > Maintenu par l'équipe Polyglots WordPress Francophone.
 
 ## Règles d'usage
@@ -38,7 +38,7 @@
 | `Allow` | Autoriser | verb |  |
 | `allowed` | autorisé | adverb |  |
 | `allows you` | vous permet de | verb |  |
-| `An error occurred` | Une erreur s’est produite | noun |  |
+| `An error occurred` | Une erreur s‘est produite | noun |  |
 | `Analytics` | Statistiques | noun | ou « Mesures d'audience ». « Outil de statistiques » / « Outil de mesure d’audience » s‘il s'agit de l‘outil/service. |
 | `API key` | Clé de l’API | noun |  |
 | `Appearance` | Apparence | noun | UI Menu |
@@ -152,7 +152,7 @@
 | `crop` | recadrer | verb |  |
 | `currency` | devise | noun |  |
 | `Custom Design` | Design sur mesure | noun | WordPress.com paid upgrade product name |
-| `Custom Header Image` | Image d’entête personnalisée | noun |  |
+| `Custom Header Image` | Image d’en-tête personnalisée | noun |  |
 | `Custom Post Type` | Type de publication personnalisé | noun |  |
 | `customer` | client/cliente | noun | ou client·e si manque de place dans l'interface, éventuellement clientèle pour généraliser dans une phrase |
 | `Customer Lifetime Value` | valeur à vie du client | expression | Abréviation en anglais : CLV |
@@ -247,7 +247,6 @@
 | `fix` | corriger | verb |  |
 | `Fix` | Correctif | noun | Readme |
 | `fix` | épingler | verb |  |
-| `Fixed` | Corrigé | verb | Readme |
 | `folder` | dossier | noun |  |
 | `follower` | abonné | noun |  |
 | `Font Weight` | Graisse | noun |  |
@@ -393,7 +392,6 @@
 | `metabox` | Boîte méta | noun |  |
 | `metaboxes` | Boîtes méta | noun |  |
 | `mobile` | mobile | noun |  |
-| `Modified` | Modifié | verb | Readme |
 | `mu-plugin` | Extension indispensable | noun |  |
 | `multisite` | multisite | noun | multisites (au pluriel) |
 | `must-use` | indispensable | noun | « Must-use plugin » doit être traduit par « Extension indispensable ». |
@@ -513,7 +511,6 @@
 | `rate` | taux | noun | e-commerce |
 | `rate` | évaluation | noun |  |
 | `rating` | Évaluation | noun |  |
-| `readable` | accessible en lecture | adjective | dans le contexte des droits accordés sur les fichiers et dossiers |
 | `Reader` | Lecteur | noun |  |
 | `Reblog` | Rebloguer | verb |  |
 | `recaptcha` | reCAPTCHA | noun | C’est une marque |
@@ -543,7 +540,6 @@
 | `rollback` | retour en arrière | noun |  |
 | `row` | ligne | noun |  |
 | `RSS` | RSS | noun |  |
-| `RSVP` | réservation | noun | Attention au contexte. À adapter si besoin. |
 
 ## S
 
@@ -734,7 +730,6 @@
 | `WordPress.com` | WordPress.com | noun |  |
 | `workflow` | flux de travail | noun |  |
 | `wrapper` | conteneur | noun |  |
-| `writable` | accessible en écriture | adjective | dans le contexte des droits accordés sur les fichiers et dossiers |
 | `wysiwig` | WYSIWYG | noun | Acronyme de la locution anglaise « what you see is what you get » |
 
 ## X
