@@ -10,6 +10,20 @@ Le format s’inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 
 -
 
+## [2026-12-07] — Glossaire 609 termes (02/11/2026)
+
+### Added
+- `Fixed` → Corrigé (verb) — Readme.
+- `Modified` → Modifié (verb) — Readme.
+- `RSVP` → réservation (noun) — Attention au contexte. À adapter si besoin.
+- `readable` → accessible en lecture (adjective) — dans le contexte des droits accordés sur les fichiers et dossiers.
+- `writable` → accessible en écriture (adjective) — dans le contexte des droits accordés sur les fichiers et dossiers.
+
+### Changed
+- Restauration du glossaire officiel WordPress FR : **609 termes**, export du **02/11/2026** (après un retour accidentel à 604 termes / 19/08/2026).
+- `An error occurred` : `Une erreur s‘est produite` (U+2018) → `Une erreur s’est produite` (U+2019).
+- `Custom Header Image` : `Image d’en-tête personnalisée` → `Image d’entête personnalisée`.
+
 ## [2026-11-03] — Glossaire 609 termes (02/11/2026)
 
 ### Added
